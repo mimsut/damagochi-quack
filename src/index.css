@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-pixel-bg: #1a1a2e;
+  --color-pixel-panel: #16213e;
+  --color-pixel-card: #0f3460;
+  --color-pixel-red: #e94560;
+  --color-pixel-orange: #f5a623;
+  --color-pixel-sky: #53d8fb;
+  --color-pixel-green: #a8ff78;
+  --color-pixel-border: #4a4a8a;
+  --color-pixel-text: #ffffff;
+  --color-pixel-muted: #b0b0c4;
+  --color-pixel-yellow: #f5e642;
+
+  /* Fonts */
+  --font-pixel: "DotGothic16", sans-serif;
+  --font-retro: "Press Start 2P", monospace;
+  --font-body: "Noto Sans KR", sans-serif;
+
+  /* Shadows */
+  --shadow-pixel: 2px 0 0 #4a4a8a, -2px 0 0 #4a4a8a, 0 2px 0 #4a4a8a, 0 -2px 0 #4a4a8a;
+  --shadow-pixel-inset: inset 2px 2px 0 #000000a0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background-color: #1a1a2e;
+  color: #ffffff;
+  font-family: "DotGothic16", sans-serif;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 위젯 컨테이너 - 360×600 중앙 정렬 */
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.widget-container {
+  width: 360px;
+  min-height: 600px;
+  background-color: #1a1a2e;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 픽셀아트 이미지 렌더링 */
+img, canvas, svg {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 픽셀 버튼 active shift */
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
+
+/* Scrollbar 숨기기 */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #16213e; }
+::-webkit-scrollbar-thumb { background: #4a4a8a; }
+
+/* 애니메이션: 오리 idle 뒤뚱거리기 */
+@keyframes duck-idle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* 애니메이션: 오리 행복 날개 퍼덕 */
+@keyframes duck-happy {
+  0%, 100% { transform: translateY(0) scaleX(1); }
+  25% { transform: translateY(-6px) scaleX(1.05); }
+  75% { transform: translateY(-3px) scaleX(0.95); }
+}
+
+/* 애니메이션: 오리 배고픔 쪼기 */
+@keyframes duck-peck {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(4px) rotate(15deg); }
+}
+
+/* 애니메이션: 오리 피곤 비틀거림 */
+@keyframes duck-tired {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-3px) rotate(-5deg); }
+  75% { transform: translateX(3px) rotate(5deg); }
+}
+
+/* 애니메이션: 오리 슬픔 */
+@keyframes duck-sad {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(2px) rotate(-5deg); }
+}
+
+/* 애니메이션: 오리 신남 점프 */
+@keyframes duck-excited {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12px) scale(1.1); }
+  60% { transform: translateY(-6px) scale(1.05); }
+}
+
+/* 애니메이션: 오리 수면 */
+@keyframes duck-sleep {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* 애니메이션: 오리 아픔 떨기 */
+@keyframes duck-sick {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+/* 애니메이션: 오리 성장 빛나기 */
+@keyframes duck-grow {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(2) drop-shadow(0 0 8px #f5e642); transform: scale(1.15); }
+}
+
+/* 애니메이션: 깃털 파티클 */
+@keyframes feather-fly {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx, 30px), var(--ty, -40px)) rotate(var(--tr, 180deg)); opacity: 0; }
+}
+
+/* 애니메이션: zzz 말풍선 */
+@keyframes zzz-float {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
+}
+
+/* 애니메이션: 말풍선 나타나기 */
+@keyframes bubble-in {
+  0% { transform: scale(0.5) translateY(10px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* 애니메이션: 화면 전환 */
+@keyframes screen-in {
+  0% { transform: translateX(20px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* 애니메이션: 토스트 */
+@keyframes toast-in {
+  0% { transform: translateY(-20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* 애니메이션: 스탯 위험 깜빡임 */
+@keyframes danger-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
